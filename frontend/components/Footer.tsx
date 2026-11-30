@@ -14,20 +14,23 @@ export default function Footer() {
           <nav aria-label="Company">
             <h2 className={title}>Company</h2>
             <ul className="space-y-2.5">
-              {[...nav.main, ...nav.side, { label: "Contact Us", href: "#contact" }].map((l) => <li key={l.href}><a className="navlink" href={l.href}>{l.label}</a></li>)}
+              {[...nav.main, ...nav.side, { label: "Contact Us", href: "#contact" }].map((l) => <li key={l.href}><a className="navlink" href={`/${l.href}`}>{l.label}</a></li>)}
             </ul>
           </nav>
           <nav aria-label="Services">
             <h2 className={title}>Our services</h2>
-            <ul className="space-y-2.5">{services.map((s) => <li key={s.title}><a className="navlink" href="#services">{s.title}</a></li>)}</ul>
+            <ul className="space-y-2.5">{services.map((s) => <li key={s.title}><a className="navlink" href="/#services">{s.title}</a></li>)}</ul>
           </nav>
           <div>
             <h2 className={title}>Connect</h2>
             <ul className="space-y-2.5">
               {site.email && <li><a className="navlink" href={`mailto:${site.email}`}>{site.email}</a></li>}
-              {site.phone && <li><a className="navlink" href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a></li>}
+              {site.phones.map((phone) => (
+                <li key={phone}><a className="navlink" href={`tel:${phone.replace(/\s/g, "")}`}>{phone}</a></li>
+              ))}
               <li>{site.location}</li>
               <li><a className="navlink" href="#contact">Send us a message</a></li>
+              <li><a className="navlink" href="/privacy">Privacy Policy</a></li>
               {site.socials.map((s) => <li key={s.href}><a className="navlink" href={s.href} rel="noreferrer">{s.label}</a></li>)}
             </ul>
           </div>

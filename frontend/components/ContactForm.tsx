@@ -95,7 +95,10 @@ export default function ContactForm() {
         </select>)}
       {wrap("description", "Project Description *", <textarea {...props("description")} rows={4} required />, true)}
       <div className="hidden" aria-hidden="true"><label>Website<input {...props("website")} tabIndex={-1} autoComplete="off" /></label></div>
-      <p className="text-xs leading-relaxed text-white/85 sm:col-span-2">We use these details only to respond to your enquiry.</p>
+      <p className="text-xs leading-relaxed text-white/85 sm:col-span-2">
+        We use these details only to respond to your enquiry. Read our{" "}
+        <a href="/privacy" className="underline underline-offset-4 hover:text-white">Privacy Policy</a>.
+      </p>
       <div className="sm:col-span-2">
         <button type="submit" disabled={status === "sending"} className="btn w-full justify-center bg-white text-sm text-ink hover:bg-soft disabled:opacity-60 sm:w-auto">
           {status === "sending" ? "Sending…" : "Start a Conversation"} <Arrow />

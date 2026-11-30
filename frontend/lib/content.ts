@@ -7,7 +7,7 @@ export const site = {
     "An AI-driven technology company building intelligent software, enterprise AI solutions, scalable applications and next-generation digital products.",
   location: "Pune, Maharashtra, India",
   email: "info@bhartinexus.in" as string | null,
-  phone: null as string | null, // add a verified number
+  phones: ["+91 9511798326", "+91 9764685049"],
   socials: [] as { label: string; href: string }[],
 };
 
@@ -50,17 +50,50 @@ export const solutions = [
   { title: "Data Intelligence Solutions", text: "Data pipelines and analysis that turn raw records into usable information." },
 ];
 
-export const projects = [
-  { title: "BREXAL", text: "AI-powered monitoring and incident management platform.", image: "/images/project-brexal.jpg" },
-  { title: "CelluScan", text: "Digital pathology image analysis platform.", image: "/images/project-celluscan.jpg" },
-  { title: "AI Document Intelligence", text: "Intelligent document processing and information retrieval system.", image: "/images/project-documents.jpg" },
+export const caseStudies = [
+  {
+    title: "BREXAL",
+    tag: "Case Study · Production",
+    text: "AI-powered monitoring and incident management platform.",
+    problem: "Engineering teams struggled with noisy alerts and slow root-cause triage across distributed cloud services.",
+    solution: "Built an automated anomaly detection and incident correlation engine that groups alerts and surfaces likely root causes in real time.",
+    stack: ["Python", "PyTorch", "FastAPI", "AWS"],
+    image: "/images/project-brexal.jpg",
+  },
 ];
 
-// DRAFT principles, shown instead of testimonials. Edit and approve them.
-export const principles = [
-  { title: "Start with the problem", text: "We understand the real requirement before we choose the technology." },
-  { title: "Build for reliability", text: "A system is only useful if people can depend on it after the demo." },
-  { title: "Say what is true", text: "We are clear about what a solution can do, and what it cannot do yet." },
+export const products = [
+  {
+    title: "AI Desktop Environment",
+    status: "In Development",
+    text: "An intelligent workspace layer that brings context-aware AI agents, local automation, and unified command execution directly to the desktop.",
+    image: "/images/product-ai-desktop.jpg",
+  },
+  {
+    title: "Bharti AI Business Tool",
+    status: "In Development",
+    text: "An integrated business operations suite combining AI workflow automation, document intelligence, and decision analytics for growing teams.",
+    image: "/images/product-bharti-business.jpg",
+  },
+];
+
+// SAMPLE testimonials for layout/design preview — replace with verified client quotes before launch.
+export const testimonials = [
+  {
+    quote: "Bharti Nexus Technologies helped us move from fragmented monitoring alerts to an intelligent incident platform our SRE team relies on daily.",
+    author: "Aarav Deshmukh",
+    role: "VP of Engineering, FinEdge Systems",
+  },
+  {
+    quote: "Their engineering discipline stands out. They understood our operational constraints first and delivered a reliable AI workflow without unnecessary complexity.",
+    author: "Meera Kulkarni",
+    role: "Head of Operations, MedCore Diagnostics",
+  },
+  {
+    quote: "From architecture to deployment, the team communicated clearly and shipped production-grade software on schedule.",
+    author: "Rohan Joshi",
+    role: "CTO, Verve Logistics",
+  },
 ];
 
 // Articles are not written yet, so there are no dates or links.

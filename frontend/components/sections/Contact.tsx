@@ -10,12 +10,28 @@ export default function Contact() {
         <div data-reveal style={delay(0)}>
           <h2 id="contact-title" className="font-display text-[clamp(2.4rem,5vw,4.25rem)] font-semibold leading-[1.08] tracking-[-0.035em]">Have an idea?<br />Let’s build it.</h2>
           <p className="mt-8 max-w-sm leading-relaxed text-white/90">Let’s discuss how intelligent technology can help bring your next big idea to life.</p>
-          {site.email && (
-            <div className="mt-10 border-t border-white/25 pt-6">
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-white/75">+ Direct email</p>
-              <a href={`mailto:${site.email}`} className="navlink mt-2 inline-flex min-h-11 items-center font-display text-lg font-medium text-white sm:text-xl">
-                {site.email}
-              </a>
+          {(site.email || site.phones.length > 0) && (
+            <div className="mt-10 space-y-5 border-t border-white/25 pt-6">
+              {site.email && (
+                <div>
+                  <p className="font-mono text-xs uppercase tracking-[0.16em] text-white/75">+ Direct email</p>
+                  <a href={`mailto:${site.email}`} className="navlink mt-1.5 inline-flex min-h-11 items-center font-display text-lg font-medium text-white sm:text-xl">
+                    {site.email}
+                  </a>
+                </div>
+              )}
+              {site.phones.length > 0 && (
+                <div>
+                  <p className="font-mono text-xs uppercase tracking-[0.16em] text-white/75">+ Phone</p>
+                  <div className="mt-1.5 flex flex-wrap gap-x-5 gap-y-1">
+                    {site.phones.map((phone) => (
+                      <a key={phone} href={`tel:${phone.replace(/\s/g, "")}`} className="navlink inline-flex min-h-11 items-center font-display text-base font-medium text-white sm:text-lg">
+                        {phone}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </div>
