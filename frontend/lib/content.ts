@@ -50,30 +50,24 @@ export const solutions = [
   { title: "Data Intelligence Solutions", text: "Data pipelines and analysis that turn raw records into usable information." },
 ];
 
-export const caseStudies = [
+export const products = [
   {
     title: "BREXAL",
-    tag: "Case Study · Production",
-    text: "AI-powered monitoring and incident management platform.",
-    problem: "Engineering teams struggled with noisy alerts and slow root-cause triage across distributed cloud services.",
-    solution: "Built an automated anomaly detection and incident correlation engine that groups alerts and surfaces likely root causes in real time.",
-    stack: ["Python", "PyTorch", "FastAPI", "AWS"],
-    image: "/images/project-brexal.jpg",
+    status: "In Development",
+    text: "AI-powered monitoring and incident management platform with automated anomaly detection and root-cause correlation.",
+    highlights: ["Anomaly Detection", "Incident Triage", "Cloud Observability"],
   },
-];
-
-export const products = [
   {
     title: "AI Desktop Environment",
     status: "In Development",
     text: "An intelligent workspace layer that brings context-aware AI agents, local automation, and unified command execution directly to the desktop.",
-    image: "/images/product-ai-desktop.jpg",
+    highlights: ["AI Agents", "Local Automation", "Unified Command"],
   },
   {
     title: "Bharti AI Business Tool",
     status: "In Development",
     text: "An integrated business operations suite combining AI workflow automation, document intelligence, and decision analytics for growing teams.",
-    image: "/images/product-bharti-business.jpg",
+    highlights: ["Workflow AI", "Document Intelligence", "Analytics"],
   },
 ];
 
