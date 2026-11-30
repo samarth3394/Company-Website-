@@ -1,50 +1,34 @@
-# Bharti Nexus Technologies
+# Bharti Nexus Technologies website
 
-Welcome to the official repository for **Bharti Nexus Technologies** — building the future of AI through intelligent systems, enterprise software, and next-generation platforms engineered for modern businesses.
+`frontend/` Next.js + TypeScript + Tailwind. `backend/` FastAPI + PostgreSQL.
+`preview.html` is a standalone local preview (not for deployment).
 
-## Overview
-This repository contains the static website for Bharti Nexus Technologies. The site is designed with a premium, modern aesthetic featuring glassmorphism, responsive CSS grids, and engaging particle animations.
+## Run
+    cd frontend && cp .env.example .env.local && npm install && npm run build && npm start
+    cd backend && pip install -r requirements.txt && psql "$DATABASE_URL" -f schema.sql
+    uvicorn main:app --reload      # needs DATABASE_URL and ALLOWED_ORIGINS exported
+    pytest tests
 
-## Products & Solutions
-We provide cutting-edge solutions across various domains:
-*   **Bharti Voice Cleaner**
-*   **Bharti AI**
-*   **Nexus Analytics**
-*   **Nexus Security**
-*   **Bharti Voice AI**
+## Deploy
+- Vercel: root directory `frontend`; set NEXT_PUBLIC_API_URL to the backend URL, then redeploy.
+- Render: root directory `backend`; build `pip install -r requirements.txt`;
+  start `uvicorn main:app --host 0.0.0.0 --port $PORT --proxy-headers`.
+  Add `--forwarded-allow-ips` for your host's proxy, then check that the rate limit sees visitor IPs.
+- Supabase: run schema.sql; use its Postgres connection string (pooler string if direct fails).
 
-Our solutions are tailored for Enterprises, Startups, Government, Healthcare, and Finance.
+## Not yet verified
+Next.js build, FastAPI endpoint and database insert have not been run (packages unavailable).
 
-## Leadership Team
-*   **Samarth Choudhar** - Founder & CTO
-*   **Ganesh Jawale** - Co-Founder & CEO
-*   **Rohan Malgunde** - Co-Founder & Director
+## Before launch
+- Confirm the technology list, solution descriptions, capability text and principles (lib/content.ts).
+- Add verified email, phone and social links (lib/content.ts).
+- Replace every image in public/images (keep paths or update them, and update alt text). Use only images you have rights to.
+- Write the three articles, then add dates and links.
+- Add a reviewed Privacy Policy (the form collects personal data), plus Terms if needed.
+- Decide how you will be told about new messages: they are only saved to the database; no email is sent.
 
-## Project Structure
-The project follows a standard, professional web architecture:
-```text
-BhartiNexusTech/
-├── assets/
-│   ├── css/       # Stylesheets (index.css, about.css, etc.)
-│   ├── images/    # Company logos and team portraits
-│   ├── js/        # Interactive scripts and animations
-│   └── videos/    # Background hero videos
-├── index.html     # Homepage
-├── about.html     # About Us & Leadership page
-├── privacy.html   # Privacy Policy
-└── terms.html     # Terms of Service
-```
-
-## Technologies Used
-*   **HTML5** for semantic structuring.
-*   **Vanilla CSS3** for responsive layouts and animations (No external CSS frameworks required).
-*   **Vanilla JavaScript** for interactive elements like mobile navigation and canvas-based particle animations.
-
-## How to Run Locally
-Since this is a static website, you do not need any complex build tools. 
-1. Clone the repository.
-2. Open `index.html` in any modern web browser to view the site.
-3. For the best development experience, consider using a local development server like [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) in VS Code to see live changes.
-
----
-*© 2026 Bharti Nexus Technologies. All rights reserved.*
+## Differences from the brief
+- Scroll motion uses CSS and IntersectionObserver; GSAP and Framer Motion are not used.
+- Icons are small inline SVGs instead of Lucide React.
+- Technology ticker uses text names, not third-party logos.
+- Testimonials are replaced by draft principles; metrics are capability labels.

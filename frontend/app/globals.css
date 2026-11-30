@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --color-blue: #1535f5;
+  --color-deep: #1116a8;
+  --color-ink: #080808;
+  --color-soft: #f3f3f3;
+  --color-graphite: #171717;
+}
+@theme inline {
+  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body { background: #fff; color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  button, select, a { touch-action: manipulation; }
+  button, select { cursor: pointer; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  main:focus { outline: none; }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 90rem; margin-inline: auto; padding-inline: clamp(1.25rem, 6vw, 5.5rem); }
+  .skip { position: absolute; left: 1rem; top: -5rem; z-index: 60; background: #fff; padding: .75rem 1rem; }
+  .skip:focus { top: 1rem; }
+  .btn { display: inline-flex; min-height: 2.75rem; align-items: center; gap: .75rem; border-radius: 2px; padding: .65rem 1.25rem; transition: background-color .25s, color .25s; }
+  .arrow { transition: translate .3s; }
+  .btn:hover .arrow, .go:hover .arrow, .project:hover h3 { translate: 4px 0; }
+  .project h3 { transition: translate .3s; }
+  .navlink { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s; }
+  .navlink:hover { background-size: 100% 1px; }
+  .service { transition: background-color .3s; }
+  .service:hover { background: var(--color-soft); }
+  .service .item { transition: color .2s; }
+  .service .item:hover { color: var(--color-blue); }
+
+  .frame::before, .frame::after { content: ""; position: absolute; width: 2rem; height: 2rem; border-color: rgb(255 255 255 / .75); }
+  .frame::before { left: 0; top: .75rem; border-top: 1px solid; border-left: 1px solid; }
+  .frame::after { right: 0; bottom: .75rem; border-bottom: 1px solid; border-right: 1px solid; }
+
+  /* Slow blue waves: transform-only animation, no filters. */
+  .waves { position: absolute; inset: 0; overflow: hidden; }
+  .waves i { position: absolute; width: 140%; height: 80%; border-radius: 50%; animation: drift 18s ease-in-out infinite alternate; }
+  .waves i:nth-child(1) { left: -45%; top: -25%; background: radial-gradient(closest-side, var(--color-deep), transparent); }
+  .waves i:nth-child(2) { right: -50%; top: 12%; height: 46%; rotate: -18deg; background: radial-gradient(closest-side, rgb(74 128 255 / .85), transparent); animation-duration: 23s; animation-delay: -7s; }
+  .waves i:nth-child(3) { left: -30%; bottom: -30%; rotate: 12deg; background: radial-gradient(closest-side, var(--color-deep), transparent); animation-duration: 27s; animation-delay: -12s; }
+  .soft-waves { opacity: .65; }
+
+  .ticker { overflow: hidden; }
+  .ticker > div { display: flex; width: max-content; animation: ticker 40s linear infinite; }
+  .ticker ul { display: flex; }
+  .ticker li { display: flex; align-items: center; gap: 1rem; padding-inline: 2.5rem; white-space: nowrap; font: 500 1.25rem var(--font-display); }
+  .ticker li span { font-weight: 300; opacity: .6; }
+  .ticker:hover > div { animation-play-state: paused; }
+
+  .line { display: block; overflow: hidden; padding-block: .04em .08em; }
+  .line > span { display: block; animation: rise 1s cubic-bezier(.2,.7,.2,1) both; }
+  .enter { animation: enter .8s cubic-bezier(.2,.7,.2,1) both; }
+
+  .rule::before { content: ""; display: block; width: 2rem; height: 2px; margin-bottom: 1.25rem; background: currentColor; }
+
+  .panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .4s ease, visibility .4s; }
+  .panel > div { overflow: hidden; min-height: 0; }
+  .panel.open { grid-template-rows: 1fr; visibility: visible; }
+  .plus { position: relative; width: .8rem; height: .8rem; flex: none; }
+  .plus::before, .plus::after { content: ""; position: absolute; inset: calc(50% - .5px) 0 auto; height: 1px; background: currentColor; transition: rotate .3s; }
+  .plus::after { rotate: 90deg; }
+  .plus.open::after { rotate: 0deg; }
+
+  /* Segmented bar */
+  .bars { position: relative; height: 1.75rem; background: repeating-linear-gradient(90deg, rgb(255 255 255 / .28) 0 6px, transparent 6px 9px); }
+  .bars i { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, #fff 0 6px, transparent 6px 9px); transform-origin: left; transition: transform 1.6s cubic-bezier(.3,.7,.2,1) calc(var(--d, 0ms) + .2s); }
+  .motion [data-reveal] .bars i { transform: scaleX(0); }
+  .motion [data-reveal].in .bars i { transform: scaleX(1); }
+
+  .motion [data-reveal] { opacity: 0; translate: 0 24px; transition: opacity .8s ease var(--d, 0ms), translate .8s cubic-bezier(.2,.7,.2,1) var(--d, 0ms); }
+  .motion [data-reveal].in { opacity: 1; translate: 0 0; }
+  .motion [data-reveal="image"] img { scale: 1.06; transition: scale 1.4s cubic-bezier(.2,.7,.2,1); }
+  .motion [data-reveal="image"] { overflow: hidden; }
+  .motion [data-reveal="image"].in img { scale: 1; }
+
+  .field { display: block; width: 100%; min-height: 2.9rem; margin-top: .4rem; padding: .65rem .8rem; border: 1px solid rgb(255 255 255 / .45); border-radius: 2px; background: rgb(8 8 8 / .08); color: #fff; font-size: 1rem; }
+  .field:focus { border-color: #fff; }
+  .field[aria-invalid="true"] { border: 2px solid #fff; }
+  select.field option { color: var(--color-ink); background: #fff; }
+  textarea.field { resize: vertical; }
+
+  .footer { background-image: radial-gradient(ellipse 80% 45% at 15% 108%, rgb(21 53 245 / .75), transparent); }
+}
+
+@keyframes drift { from { transform: translate3d(-4%, -3%, 0) scale(1); } to { transform: translate3d(9%, 8%, 0) scale(1.18); } }
+@keyframes ticker { to { transform: translateX(-50%); } }
+@keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
