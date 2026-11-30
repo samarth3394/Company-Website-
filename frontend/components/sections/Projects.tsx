@@ -13,50 +13,49 @@ function discuss(service: string, description: string) {
 
 function ProductPreview({ index }: { index: number }) {
   if (index === 0) {
-    // BREXAL: Observability & Anomaly Correlation preview
     return (
-      <div className="space-y-4">
-        <div className="flex items-center justify-between border-b border-white/10 pb-3 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-white/60">
-          <span>brexal // live telemetry</span>
+      <div className="space-y-3 sm:space-y-4">
+        <div className="flex items-center justify-between border-b border-white/10 pb-2.5 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-white/60 sm:text-[0.68rem]">
+          <span>brexal // telemetry</span>
           <span className="inline-flex items-center gap-1.5 text-[#6b8cff]">
             <span className="size-1.5 animate-pulse rounded-full bg-[#6b8cff]" />
-            anomaly isolated
+            isolated
           </span>
         </div>
-        <svg viewBox="0 0 420 120" className="h-28 w-full overflow-visible" aria-hidden="true">
+        <svg viewBox="0 0 420 110" className="h-20 w-full overflow-visible sm:h-28" aria-hidden="true">
           <defs>
             <linearGradient id="brexalFill" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#1535f5" stopOpacity="0.45" />
               <stop offset="100%" stopColor="#1535f5" stopOpacity="0" />
             </linearGradient>
           </defs>
-          <path d="M0 95 H420 M0 60 H420 M0 25 H420" stroke="rgba(255,255,255,0.08)" strokeDasharray="3 4" />
+          <path d="M0 88 H420 M0 55 H420 M0 22 H420" stroke="rgba(255,255,255,0.08)" strokeDasharray="3 4" />
           <path
-            d="M0 92 L45 88 L90 90 L135 84 L175 86 L210 22 L245 78 L290 85 L340 82 L420 86 L420 120 L0 120 Z"
+            d="M0 86 L45 82 L90 84 L135 78 L175 80 L210 18 L245 72 L290 79 L340 76 L420 80 L420 110 L0 110 Z"
             fill="url(#brexalFill)"
           />
           <path
-            d="M0 92 L45 88 L90 90 L135 84 L175 86 L210 22 L245 78 L290 85 L340 82 L420 86"
+            d="M0 86 L45 82 L90 84 L135 78 L175 80 L210 18 L245 72 L290 79 L340 76 L420 80"
             fill="none"
             stroke="#4a80ff"
             strokeWidth="2"
           />
-          <circle cx="210" cy="22" r="5" fill="#1535f5" stroke="#fff" strokeWidth="1.5" />
+          <circle cx="210" cy="18" r="5" fill="#1535f5" stroke="#fff" strokeWidth="1.5" />
         </svg>
-        <div className="grid gap-2 sm:grid-cols-3">
+        <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
           {[
-            { name: "API Gateway", state: "Healthy", active: false },
-            { name: "Inference Node", state: "Root Cause", active: true },
-            { name: "Queue Worker", state: "Synced", active: false },
+            { name: "Gateway", state: "Healthy", active: false },
+            { name: "Inference", state: "Root Cause", active: true },
+            { name: "Worker", state: "Synced", active: false },
           ].map((node) => (
             <div
               key={node.name}
-              className={`border px-3 py-2.5 font-mono text-[0.7rem] ${
+              className={`border px-2 py-2 font-mono text-[0.65rem] sm:px-3 sm:py-2.5 sm:text-[0.7rem] ${
                 node.active ? "border-blue bg-blue/15 text-white" : "border-white/10 bg-white/[0.02] text-white/70"
               }`}
             >
               <p className="truncate font-medium">{node.name}</p>
-              <p className={`mt-1 text-[0.65rem] uppercase tracking-wider ${node.active ? "text-[#8aa6ff]" : "text-white/45"}`}>
+              <p className={`mt-0.5 truncate text-[0.6rem] uppercase tracking-wider sm:text-[0.65rem] ${node.active ? "text-[#8aa6ff]" : "text-white/45"}`}>
                 {node.state}
               </p>
             </div>
@@ -67,32 +66,31 @@ function ProductPreview({ index }: { index: number }) {
   }
 
   if (index === 1) {
-    // AI Desktop Environment: Command Palette & Agent Workspace
     return (
-      <div className="space-y-4">
-        <div className="flex items-center justify-between border-b border-white/10 pb-3 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-white/60">
+      <div className="space-y-3 sm:space-y-4">
+        <div className="flex items-center justify-between border-b border-white/10 pb-2.5 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-white/60 sm:text-[0.68rem]">
           <span>desktop // workspace</span>
-          <span className="border border-white/15 px-1.5 py-0.5 text-[0.62rem] text-white/70">⌘ K</span>
+          <span className="border border-white/15 px-1.5 py-0.5 text-[0.6rem] text-white/70">⌘ K</span>
         </div>
-        <div className="border border-blue/70 bg-ink/80 px-3.5 py-3 shadow-[0_0_24px_rgba(21,53,245,0.22)]">
-          <div className="flex items-center gap-2.5 font-mono text-xs text-white/90">
+        <div className="border border-blue/70 bg-ink/80 px-3 py-2.5 shadow-[0_0_24px_rgba(21,53,245,0.22)] sm:px-3.5 sm:py-3">
+          <div className="flex items-center gap-2 font-mono text-[0.7rem] text-white/90 sm:text-xs">
             <span className="text-[#6b8cff]">&gt;</span>
-            <span>Summarize local specs &amp; draft release checklist</span>
-            <span className="ml-auto h-3.5 w-0.5 animate-pulse bg-[#6b8cff]" />
+            <span className="truncate">Run local AI agent workflow</span>
+            <span className="ml-auto h-3.5 w-0.5 shrink-0 animate-pulse bg-[#6b8cff]" />
           </div>
         </div>
-        <div className="grid gap-2.5 sm:grid-cols-3">
+        <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5">
           {[
-            { label: "Agent Runtime", meta: "Active" },
-            { label: "Local Context", meta: "Indexed" },
-            { label: "System Actions", meta: "Ready" },
+            { label: "Agents", meta: "Active" },
+            { label: "Context", meta: "Indexed" },
+            { label: "Actions", meta: "Ready" },
           ].map((tile, idx) => (
             <div
               key={tile.label}
-              className={`border p-3 ${idx === 0 ? "border-white/25 bg-white/[0.06]" : "border-white/10 bg-white/[0.02]"}`}
+              className={`border p-2.5 sm:p-3 ${idx === 0 ? "border-white/25 bg-white/[0.06]" : "border-white/10 bg-white/[0.02]"}`}
             >
-              <p className="font-mono text-[0.65rem] uppercase tracking-wider text-[#6b8cff]">{tile.meta}</p>
-              <p className="mt-1.5 font-display text-sm font-medium text-white">{tile.label}</p>
+              <p className="font-mono text-[0.6rem] uppercase tracking-wider text-[#6b8cff] sm:text-[0.65rem]">{tile.meta}</p>
+              <p className="mt-1 truncate font-display text-xs font-medium text-white sm:text-sm">{tile.label}</p>
             </div>
           ))}
         </div>
@@ -100,33 +98,32 @@ function ProductPreview({ index }: { index: number }) {
     );
   }
 
-  // Bharti AI Business Tool: Workflow Pipeline & Analytics
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between border-b border-white/10 pb-3 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-white/60">
-        <span>business suite // automation</span>
-        <span className="text-[#6b8cff]">4 stages active</span>
+    <div className="space-y-3 sm:space-y-4">
+      <div className="flex items-center justify-between border-b border-white/10 pb-2.5 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-white/60 sm:text-[0.68rem]">
+        <span>business // automation</span>
+        <span className="text-[#6b8cff]">4 stages</span>
       </div>
-      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 sm:gap-2.5">
         {["Intake", "Doc AI", "Decision", "CRM Sync"].map((step, idx) => (
           <div
             key={step}
-            className={`relative border px-3 py-3 ${
+            className={`border px-2.5 py-2 sm:px-3 sm:py-3 ${
               idx === 1 || idx === 2 ? "border-blue/70 bg-blue/15" : "border-white/10 bg-white/[0.02]"
             }`}
           >
-            <span className="font-mono text-[0.62rem] text-white/50">0{idx + 1}</span>
-            <p className="mt-1 font-display text-sm font-medium text-white">{step}</p>
+            <span className="font-mono text-[0.58rem] text-white/50 sm:text-[0.62rem]">0{idx + 1}</span>
+            <p className="mt-0.5 font-display text-xs font-medium text-white sm:text-sm">{step}</p>
           </div>
         ))}
       </div>
-      <div className="space-y-2 pt-1">
+      <div className="space-y-2 pt-0.5">
         {[
           { label: "Document Extraction", w: "86%" },
           { label: "Workflow Routing", w: "72%" },
         ].map((bar) => (
           <div key={bar.label} className="space-y-1">
-            <div className="flex justify-between font-mono text-[0.65rem] uppercase tracking-wider text-white/60">
+            <div className="flex justify-between font-mono text-[0.62rem] uppercase tracking-wider text-white/60 sm:text-[0.65rem]">
               <span>{bar.label}</span>
               <span>{bar.w}</span>
             </div>
@@ -140,9 +137,48 @@ function ProductPreview({ index }: { index: number }) {
   );
 }
 
+function ProductCardBody({ index }: { index: number }) {
+  const item = products[index];
+  return (
+    <>
+      <ProductPreview index={index} />
+      <div className="mt-5 flex flex-1 flex-col justify-between border-t border-white/15 pt-5 sm:mt-7 sm:pt-6">
+        <div>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="border border-blue/50 bg-blue/15 px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-[#8aa6ff]">
+              {item.status} · Coming Soon
+            </span>
+            <span className="font-mono text-xs text-white/50">0{index + 1} / 0{products.length}</span>
+          </div>
+
+          <h3 className="mt-3.5 font-display text-xl font-semibold text-white sm:mt-4 sm:text-3xl">{item.title}</h3>
+          <p className="mt-2.5 text-sm leading-relaxed text-white/75 sm:mt-3 sm:text-base">{item.text}</p>
+
+          <ul className="mt-4 flex flex-wrap gap-1.5 sm:mt-5 sm:gap-2">
+            {item.highlights.map((tag) => (
+              <li key={tag} className="border border-white/15 px-2 py-1 font-mono text-[0.64rem] uppercase tracking-[0.1em] text-white/75 sm:px-2.5 sm:text-[0.68rem]">
+                {tag}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mt-6 sm:mt-7">
+          <a
+            href="#contact"
+            onClick={() => discuss("Generative AI", `I would like early access or updates on ${item.title}.`)}
+            className="btn w-full justify-center bg-white text-sm text-ink hover:bg-soft sm:w-auto"
+          >
+            Request early access <Arrow />
+          </a>
+        </div>
+      </div>
+    </>
+  );
+}
+
 export default function Projects() {
   const [active, setActive] = useState(0);
-  const current = products[active];
 
   return (
     <section id="products" aria-labelledby="products-title" className="relative overflow-hidden bg-ink py-16 text-white sm:py-24 lg:py-36">
@@ -151,46 +187,32 @@ export default function Projects() {
         className="pointer-events-none absolute -right-40 top-1/2 size-[34rem] -translate-y-1/2 rounded-full bg-blue/20 blur-3xl"
       />
       <div className="wrap relative">
-        <div className="flex flex-wrap items-end justify-between gap-6">
+        <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <Heading id="products-title">Our products</Heading>
-            <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/70 sm:text-base">
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/70 sm:mt-5 sm:text-base">
               Proprietary AI products currently in active development — built from our engineering work and launching soon.
             </p>
           </div>
-          <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#6b8cff]">+ In development</p>
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#6b8cff] lg:hidden">+ Swipe →</p>
+          <p className="hidden font-mono text-xs uppercase tracking-[0.16em] text-[#6b8cff] lg:block">+ In development</p>
         </div>
 
-        {/* Mobile horizontal scrollable product tabs */}
-        <div
-          role="tablist"
-          aria-label="Products"
-          className="mt-8 -mx-5 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:hidden"
-        >
-          {products.map((p, i) => {
-            const selected = active === i;
-            return (
-              <button
-                key={p.title}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                onClick={() => setActive(i)}
-                className={`min-h-11 shrink-0 snap-start border px-4 py-2.5 text-left font-mono text-xs uppercase tracking-[0.12em] transition-colors ${
-                  selected
-                    ? "border-blue bg-blue text-white"
-                    : "border-white/15 bg-white/[0.03] text-white/75 hover:border-white/35"
-                }`}
-              >
-                0{i + 1} · {p.title}
-              </button>
-            );
-          })}
+        {/* Mobile: Horizontally scrollable dark showcase cards */}
+        <div className="mt-8 -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:hidden">
+          {products.map((p, i) => (
+            <article
+              key={p.title}
+              className="flex w-[86vw] max-w-[23rem] shrink-0 snap-start flex-col border border-white/15 bg-graphite p-5"
+            >
+              <ProductCardBody index={i} />
+            </article>
+          ))}
         </div>
 
-        <div className="mt-6 grid items-start gap-8 lg:mt-14 lg:grid-cols-[0.95fr_1.25fr] lg:gap-14">
-          {/* Desktop interactive product selector */}
-          <div role="tablist" aria-label="Products" className="hidden border-t border-white/15 lg:block">
+        {/* Desktop: Interactive tabbed dark showcase */}
+        <div className="mt-14 hidden items-start gap-14 lg:grid lg:grid-cols-[0.95fr_1.25fr]">
+          <div role="tablist" aria-label="Products" className="border-t border-white/15">
             {products.map((p, i) => {
               const selected = active === i;
               return (
@@ -222,43 +244,12 @@ export default function Projects() {
             })}
           </div>
 
-          {/* Interactive Dark Showcase Panel */}
           <div
-            key={current.title}
+            key={products[active].title}
             role="tabpanel"
-            className="enter border border-white/15 bg-graphite p-6 sm:p-8"
+            className="enter flex flex-col border border-white/15 bg-graphite p-8"
           >
-            <ProductPreview index={active} />
-
-            <div className="mt-7 border-t border-white/15 pt-6">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="border border-blue/50 bg-blue/15 px-2.5 py-1 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-[#8aa6ff]">
-                  {current.status} · Coming Soon
-                </span>
-                <span className="font-mono text-xs text-white/50">0{active + 1} / 0{products.length}</span>
-              </div>
-
-              <h3 className="mt-4 font-display text-2xl font-semibold text-white sm:text-3xl">{current.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-white/75 sm:text-base">{current.text}</p>
-
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {current.highlights.map((item) => (
-                  <li key={item} className="border border-white/15 px-2.5 py-1 font-mono text-[0.68rem] uppercase tracking-[0.1em] text-white/75">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-7">
-                <a
-                  href="#contact"
-                  onClick={() => discuss("Generative AI", `I would like early access or updates on ${current.title}.`)}
-                  className="btn w-full justify-center bg-white text-sm text-ink hover:bg-soft sm:w-auto"
-                >
-                  Request early access <Arrow />
-                </a>
-              </div>
-            </div>
+            <ProductCardBody index={active} />
           </div>
         </div>
       </div>
