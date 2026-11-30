@@ -1,3 +1,4 @@
+import { site } from "../../lib/content";
 import ContactForm from "../ContactForm";
 import { delay } from "../ui";
 
@@ -9,6 +10,14 @@ export default function Contact() {
         <div data-reveal style={delay(0)}>
           <h2 id="contact-title" className="font-display text-[clamp(2.4rem,5vw,4.25rem)] font-semibold leading-[1.08] tracking-[-0.035em]">Have an idea?<br />Let’s build it.</h2>
           <p className="mt-8 max-w-sm leading-relaxed text-white/90">Let’s discuss how intelligent technology can help bring your next big idea to life.</p>
+          {site.email && (
+            <div className="mt-10 border-t border-white/25 pt-6">
+              <p className="font-mono text-xs uppercase tracking-[0.16em] text-white/75">+ Direct email</p>
+              <a href={`mailto:${site.email}`} className="navlink mt-2 inline-flex min-h-11 items-center font-display text-lg font-medium text-white sm:text-xl">
+                {site.email}
+              </a>
+            </div>
+          )}
         </div>
         <ContactForm />
       </div>

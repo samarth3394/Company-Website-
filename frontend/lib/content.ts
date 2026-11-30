@@ -6,7 +6,7 @@ export const site = {
   description:
     "An AI-driven technology company building intelligent software, enterprise AI solutions, scalable applications and next-generation digital products.",
   location: "Pune, Maharashtra, India",
-  email: null as string | null, // add a verified address
+  email: "info@bhartinexus.in" as string | null,
   phone: null as string | null, // add a verified number
   socials: [] as { label: string; href: string }[],
 };
