@@ -14,7 +14,7 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; overflow-x: clip; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; overflow-x: clip; }
   body { background: #fff; color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
   button, select, a { touch-action: manipulation; }
   button, select { cursor: pointer; }
