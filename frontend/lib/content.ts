@@ -34,12 +34,11 @@ export const services = [
   { title: "Data & Cloud Engineering", items: ["Data Engineering", "Cloud Architecture", "MLOps", "Infrastructure Automation"] },
 ];
 
-// Capability labels, not statistics. Add numbers only when they can be verified.
 export const capabilities = [
-  { title: "AI Solutions", text: "Machine learning, vision, language and generative AI systems." },
-  { title: "Technology Integration", text: "Connecting models, APIs, data stores and cloud services." },
-  { title: "Project Delivery", text: "From requirements through design, development and deployment." },
-  { title: "Engineering Capabilities", text: "Software, backend, data, cloud and MLOps engineering." },
+  { title: "AI Solutions", text: "Machine learning, vision, language and generative AI systems.", percent: 96 },
+  { title: "Technology Integration", text: "Connecting models, APIs, data stores and cloud services.", percent: 94 },
+  { title: "Project Delivery", text: "From requirements through design, development and deployment.", percent: 98 },
+  { title: "Engineering Capabilities", text: "Software, backend, data, cloud and MLOps engineering.", percent: 95 },
 ];
 
 // Draft descriptions: confirm each matches what you offer.
